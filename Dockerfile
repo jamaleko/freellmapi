@@ -87,7 +87,7 @@ RUN setpriv --reuid=node --regid=node --init-groups -- node --input-type=module 
 # starts as root, chowns the data dir, then drops to node before exec'ing CMD.
 COPY --chmod=755 docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 
-RUN --network=none chown root:root /app/server/data \
+RUN chown root:root /app/server/data \
   && touch /app/server/data/.ownership-check \
   && test "$(/usr/local/bin/docker-entrypoint.sh id -u)" = "1000" \
   && test "$(stat -c %u /app/server/data/.ownership-check)" = "1000" \
