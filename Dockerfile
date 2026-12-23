@@ -68,7 +68,7 @@ COPY --from=build --chown=node:node /app/client/dist ./client/dist
 
 RUN mkdir -p /app/server/data && chown -R node:node /app/server/data
 
-RUN --network=none setpriv --reuid=node --regid=node --init-groups -- node --input-type=module -e "\
+RUN setpriv --reuid=node --regid=node --init-groups -- node --input-type=module -e "\
   import { createRequire } from 'node:module'; \
   import { unlinkSync } from 'node:fs'; \
   const require = createRequire('/app/server/package.json'); \
